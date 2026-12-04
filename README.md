@@ -2,7 +2,7 @@
 
 My personal card site, built as a playable **Cardfight!! Vanguard ride deck**. Each grade is a chapter of my life, from Klang to Cairo to KL.
 
-Live: `https://ivanngzhenghao.github.io` 
+Live: `https://<your-username>.github.io` (update this line once it's deployed)
 
 ---
 
@@ -21,6 +21,12 @@ Live: `https://ivanngzhenghao.github.io`
 - Name scramble on entry, typing tagline, live KL clock, and a watch in the loadout whose hands run on KL time
 
 **Sections**
+- *Words that don't translate*: six Mandarin words on flip cards, with pronunciation via the browser's speech engine
+- *Roots*: an illustrated 黄厝 ancestral house and the 2026 Fujian trip
+- *Now playing*: a game launcher with real Steam hours and achievements, plus the CS2 highlight video
+- *Screening room*: Wong Kar-wai themed film strip with a full-screen projector view
+- *Reading room*: a bookshelf, current reads, and a two-question "which book should you read" quiz
+- *On rotation*: a record crate where the songs on the page playlist play from their record
 - *The ride so far*: a route from Klang to Netpoleon. Tap a stop to ride the card there
 - *Loadout*: CS2, badminton, books, tea, Vanguard, Football Manager, and a featured 1972 Seiko 6138 "Jumbo" drawn in SVG that ticks at its real 6 beats per second on KL time
 - Live countdown to my first day at Netpoleon (4 Jan 2027)
@@ -41,7 +47,7 @@ Live: `https://ivanngzhenghao.github.io`
 
 ```
 index.html   the entire site (HTML, CSS and JS in one file)
-music.mp3    background track, loaded by the player
+music/       the playlist (5 MP3s)
 me.jpg       my photo (secret rare card and the G3 card back)
 README.md    this file
 ```
@@ -63,7 +69,9 @@ Everything lives in `index.html`:
 | Terminal commands | `const CMDS={` |
 | Colours | the `:root{...}` block at the top |
 | Photo | replace `me.jpg` (square works best) |
-| Song | replace `music.mp3`, then update the title and artist in `.meta` and in `mediaSession` |
+| Songs | put MP3s in `music/` and list them in `const TRACKS=[` |
+| Your own posters/covers | add e.g. `covers/film-itmfl.jpg` and put `'film-itmfl'` in `const COVERS=[` (slugs: `film-…`, `book-…`, `game-…`) |
+| Films, books, games, artists | `const FILMS=[`, `const BOOKS=[`, `const GAMES=[`, `const ART=[` |
 
 To preview locally, run this in the folder and open `http://localhost:8000`:
 
@@ -78,7 +86,7 @@ python3 -m http.server 8000
 ## Deploying on GitHub Pages
 
 1. Create a public repo. Name it `<username>.github.io` for the root address, or anything else for `<username>.github.io/<repo>`.
-2. Upload `index.html`, `music.mp3`, `me.jpg` and `README.md` to the root of the `main` branch.
+2. Upload `index.html`, `me.jpg`, `README.md` and the whole `music` folder (drag the folder in) to the root of the `main` branch.
 3. Go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
 4. Wait a minute or two, then open the URL shown on that page.
 
@@ -88,7 +96,7 @@ python3 -m http.server 8000
 
 ## Credits
 
-- Music: *Grandma* by Rex Orange County. All rights belong to the artist, and it's used here for a personal page only.
+- Music: *Grandma* (Rex Orange County), *Human Nature* (Michael Jackson), *Deslocado* (NAPA), *Merry Christmas, Please Don't Call* (Bleachers), *Sukiyaki* (Kyu Sakamoto). All rights belong to the artists; used on a personal page only.
 - Cardfight!! Vanguard is a trademark of Bushiroad. This site is a fan-inspired personal page and isn't affiliated with Bushiroad.
 - Fonts: Big Shoulders Display, Inter Tight, JetBrains Mono, Noto Serif SC (Google Fonts)
 - Design and code by Ivan Ng, built with Claude.
