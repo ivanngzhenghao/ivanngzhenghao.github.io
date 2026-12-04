@@ -2,7 +2,7 @@
 
 My personal card site, built as a playable **Cardfight!! Vanguard ride deck**. Each grade is a chapter of my life, from Klang to Cairo to KL.
 
-Live: `https://<your-username>.github.io` (update this line once it's deployed)
+Live: `https://ivanngzhenghao.github.io` 
 
 ---
 
